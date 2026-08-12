@@ -5,6 +5,11 @@ export PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Load modules
 source "$PROJECT_DIR/modules/config.sh"
+source "$PROJECT_DIR/modules/ui.sh"
+source "$PROJECT_DIR/modules/history.sh"
+source "$PROJECT_DIR/modules/downloader.sh"
+source "$PROJECT_DIR/modules/manager.sh"
+source "$PROJECT_DIR/modules/stats.sh"
 
 # Check dependencies
 check_dependencies() {
