@@ -19,14 +19,14 @@ save_history() {
 view_history(){
 
     # Check whether history file exists or not
-    if [ ! -f "$HISTORY_FILE" ]
+    if [ ! -f "$HISTORY_FILE" ] || [ ! -s "$HISTORY_FILE" ]
     then
-        error " History is empty."
+        error "History is empty."
         return
     fi
 
     # Show history
-    column -s, -t " $HISTORY_FILE"
+    column -s, -t "$HISTORY_FILE"
 }
 
 # Save playlist history

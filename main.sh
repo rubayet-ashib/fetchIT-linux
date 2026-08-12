@@ -17,9 +17,8 @@ check_dependencies() {
     do
         if ! command -v "$app" >/dev/null 2>/dev/null
         then
-            error " $app is not installed."
-            info " Do you want to install the program? (Y/N)"
-            read -r choice
+            error "$app is not installed."
+            read -r -p "Do you want to install the program? (Y/N): " choice
 
             if [ "$choice" = "Y" ] || [ "$choice" = "y" ]
             then
@@ -41,17 +40,17 @@ check_dependencies() {
                 # Check whether the program installed or not
                 if command -v "$app" >/dev/null 2>/dev/null
                 then
-                    success " $app installed successfully."
+                    success "$app installed successfully."
                     pause
                 else
-                    error " Failed to install $app"
+                    error "Failed to install $app"
                     exit 1
                 fi
 
             elif [ "$choice" = "N" ] || [ "$choice" = "n" ]
             then exit 1
             else
-                error " Invalid input!"
+                error "Invalid input!"
                 exit 1
             fi
         fi
@@ -77,19 +76,19 @@ do
     banner
 
     # Show options
-    echo " 1. Download Video"
-    echo " 2. Download Audio"
-    echo " 3. Download Playlist"
-    echo " 4. Show Video Details"
-    echo " 5. View Downloads"
-    echo " 6. History"
-    echo " 7. Statistics"
-    echo " 8. Update Dependencies (Recommended if Downloads Fail)"
-    echo " 9. Exit"
+    echo "1. Download Video"
+    echo "2. Download Audio"
+    echo "3. Download Playlist"
+    echo "4. Show Video Details"
+    echo "5. View Downloads"
+    echo "6. History"
+    echo "7. Statistics"
+    echo "8. Update Dependencies (Recommended if Downloads Fail)"
+    echo "9. Exit"
     echo
 
     # Take choice input
-    read -p " Choose an option: " choice
+    read -p "Choose an option: " choice
 
     if [ "$choice" = "1" ]
     then download_video
@@ -117,9 +116,10 @@ do
 
     elif [ "$choice" = "9" ]
     then
-        success " Goodbye!"
+        clear
+        success "Goodbye!"
         exit
-    else error " Invalid operation!"
+    else error "Invalid operation!"
     fi
 
     # Pause after each operation

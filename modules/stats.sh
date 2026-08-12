@@ -6,16 +6,16 @@ show_statistics(){
     clear
 
     echo -e "${CYAN}${BOLD}"
-    echo "  =============================="
-    echo " |          STATISTICS          |"
-    echo "  =============================="
+    echo " =============================="
+    echo "|          STATISTICS          |"
+    echo " =============================="
     echo -e "${RESET}"
 
     # Check whether history file exists or not
-    if [ ! -f "$HISTORY_FILE" ]
+    if [ ! -f "$HISTORY_FILE" ] || [ ! -s "$HISTORY_FILE" ]
     then
 
-        error " No history found."
+        error "No history found."
         return
 
     fi
@@ -32,13 +32,13 @@ show_statistics(){
     storage=$(du -s -h "$DOWNLOAD_DIR" | cut -f1)
 
     # Show stats
-    echo " Videos Downloaded    : $video_count"
+    echo "Videos Downloaded    : $video_count"
 
-    echo " Audio Downloaded     : $audio_count"
+    echo "Audio Downloaded     : $audio_count"
 
-    echo " Playlists Downloaded : $playlist_count"
+    echo "Playlists Downloaded : $playlist_count"
 
-    echo " History Entries      : $history_count"
+    echo "History Entries      : $history_count"
 
-    echo " Storage Used         : $storage"
+    echo "Storage Used         : $storage"
 }

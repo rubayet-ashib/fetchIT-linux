@@ -11,37 +11,37 @@ get_browser() {
     then return 0
     fi
 
-    info " YouTube requires additional verification."
-    read -r -p " Would you like fetchIT to use browser cookies and retry? (Y/N): " choice
+    info "YouTube requires additional verification."
+    read -r -p "Would you like fetchIT to use browser cookies and retry? (Y/N): " choice
 
     if [ "$choice" = "Y" ] || [ "$choice" = "y" ]
     then
-        echo " 1. Brave"
-        echo " 2. Chrome"
-        echo " 3. Chromium"
-        echo " 4. Edge"
-        echo " 5. Firefox"
-        echo " 6. Opera"
-        echo " 7. Safari"
-        echo " 8. Vivaldi"
-        echo " 9. Whale"
+        echo "1. Brave"
+        echo "2. Chrome"
+        echo "3. Chromium"
+        echo "4. Edge"
+        echo "5. Firefox"
+        echo "6. Opera"
+        echo "7. Safari"
+        echo "8. Vivaldi"
+        echo "9. Whale"
         echo
 
-        read -r -p " Select the browser you're signed in to: " browser_choice
+        read -r -p "Select the browser you're signed in to: " browser_choice
 
         if [[ "$browser_choice" =~ ^[1-9]$ ]]
         then
             selected_browser=${browsers[$browser_choice]}
             return 0
         else
-            error " Invalid input!"
+            error "Invalid input!"
             return 1
         fi  
 
     elif [ "$choice" = "N" ] || [ "$choice" = "n" ]
     then return 1
     else
-        error " Invalid input!"
+        error "Invalid input!"
         return 1
     fi
 }
@@ -101,7 +101,7 @@ get_video_info() {
         fi
 
         # Fetch data with authentication fallback
-        echo " Using cookies from $selected_browser..."
+        echo "Using cookies from $selected_browser..."
 
         local info
 
@@ -120,22 +120,23 @@ get_video_info() {
         return 0
 
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 }
 
 # Download video
 download_video() {
-    read -r -p " Enter video URL: " url
+    read -r -p "Enter video URL: " url
+
+    info "Downloading..."
 
     # Get video info
     if ! get_video_info "$url"
     then
+        error "Download failed. Please try again!"
         return 1
     fi
-
-    info " Downloading..."
 
     if [ "$auth_status" -eq 0 ]
     then
@@ -148,13 +149,13 @@ download_video() {
 
             save_history "Video" "$url"
 
-            success " Download Complete."
+            success "Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
@@ -171,33 +172,34 @@ download_video() {
 
             save_history "Video" "$url"
 
-            success " Download Complete."
+            success "Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 }
 
 # Download audio
 download_audio() {
-    read -r -p " Enter video URL: " url
+    read -r -p "Enter video URL: " url
 
+    info "Downloading..."
+    
     # Get video info
     if ! get_video_info "$url"
     then
+        error "Download failed. Please try again!"
         return 1
     fi
-
-    info "Downloading..."
 
     if [ "$auth_status" -eq 0 ]
     then
@@ -211,13 +213,13 @@ download_audio() {
 
             save_history "Audio" "$url"
 
-            success " Download Complete."
+            success "Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
@@ -235,28 +237,28 @@ download_audio() {
 
             save_history "Audio" "$url"
 
-            success " Download Complete."
+            success "Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
         
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 }
 
 # Download playlist
 download_playlist() {
-    read -r -p " Enter playlist URL: " url
+    read -r -p "Enter playlist URL: " url
 
-    info " Fetching playlist information..."
+    info "Fetching playlist information..."
 
     # Verify authentication
     verify_auth "$url"
@@ -283,11 +285,12 @@ download_playlist() {
         # Get browser
         if ! get_browser
         then
+            error "Video metadata extraction failed. Please try again!"
             return 1
         fi
         
         # Fetch data with authentication fallback
-        echo " Using cookies from $selected_browser..."
+        echo "Using cookies from $selected_browser..."
 
         local info
 
@@ -304,11 +307,11 @@ download_playlist() {
         video_count=$(yt-dlp --cookies-from-browser "$selected_browser" --flat-playlist --print "%(id)s" "$url" | wc -l)
             
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 
-    info " Downloading playlist..."
+    info "Downloading playlist..."
 
     if [ "$auth_status" -eq 0 ]
     then
@@ -320,13 +323,13 @@ download_playlist() {
 
             save_playlist_history "$playlist_title" "$playlist_channel" "$video_count" "$url"
 
-            success " Playlist Download Complete."
+            success "Playlist Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
@@ -342,29 +345,27 @@ download_playlist() {
 
             save_playlist_history "$playlist_title" "$playlist_channel" "$video_count" "$url"
 
-            success " Playlist Download Complete."
+            success "Playlist Download Complete."
 
             return 0
 
         else
 
-            error " Download Failed."
+            error "Download Failed."
             return 1
 
         fi
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 }
 
 # Video Info
 video_info() {
-    read -r -p " Enter video URL: " url
+    read -r -p "Enter video URL: " url
 
-    clear
-
-    echo
+    info "Fetching video information. Please wait..."
 
     # Verify authentication
     verify_auth "$url"
@@ -372,15 +373,23 @@ video_info() {
 
     if [ "$auth_status" -eq 0 ]
     then
+        # Show banner
+        clear
+        echo -e "${CYAN}${BOLD}"
+        echo " ============================="
+        echo "|           DETAILS           |"
+        echo " ============================="
+        echo -e "${RESET}"
+
         # Fetch data normally
         yt-dlp \
         --skip-download \
-        --print " Title      : %(title)s" \
-        --print " Channel    : %(uploader)s" \
-        --print " Duration   : %(duration_string)s" \
-        --print " Views      : %(view_count)s" \
-        --print " Upload Date: %(upload_date)s" \
-        --print " Resolution : %(resolution)s" \
+        --print "Title       : %(title)s" \
+        --print "Channel     : %(uploader)s" \
+        --print "Duration    : %(duration_string)s" \
+        --print "Views       : %(view_count)s" \
+        --print "Upload Date : %(upload_date)s" \
+        --print "Resolution  : %(resolution)s" \
         "$url"
 
         return 0
@@ -390,27 +399,36 @@ video_info() {
         # Get browser
         if ! get_browser
         then
+            error "Video metadata extraction failed. Please try again!"
             return 1
         fi
         
         # Fetch data with authentication fallback
-        echo " Using cookies from $selected_browser..."
+        echo "Using cookies from $selected_browser..."
+
+        # Show banner
+        clear
+        echo -e "${CYAN}${BOLD}"
+        echo " ============================="
+        echo "|           DETAILS           |"
+        echo " ============================="
+        echo -e "${RESET}"
 
         yt-dlp \
         --cookies-from-browser "$selected_browser" \
         --skip-download \
-        --print " Title      : %(title)s" \
-        --print " Channel    : %(uploader)s" \
-        --print " Duration   : %(duration_string)s" \
-        --print " Views      : %(view_count)s" \
-        --print " Upload Date: %(upload_date)s" \
-        --print " Resolution : %(resolution)s" \
+        --print "Title       : %(title)s" \
+        --print "Channel     : %(uploader)s" \
+        --print "Duration    : %(duration_string)s" \
+        --print "Views       : %(view_count)s" \
+        --print "Upload Date : %(upload_date)s" \
+        --print "Resolution  : %(resolution)s" \
         "$url"
 
         return 0
 
     else
-        error " Something went wrong. Try again!"
+        error "Something went wrong. Please try again!"
         return 1
     fi
 }
