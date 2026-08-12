@@ -35,14 +35,18 @@ get_browser() {
             return 0
         else
             error "Invalid input!"
-            return 1
+            pause
+            # Call main() function
+            main
         fi  
 
     elif [ "$choice" = "N" ] || [ "$choice" = "n" ]
     then return 1
     else
         error "Invalid input!"
-        return 1
+        pause
+        # Call main() function
+        main
     fi
 }
 

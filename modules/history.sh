@@ -26,6 +26,7 @@ view_history(){
     fi
 
     # Show history
+    clear
     column -s, -t "$HISTORY_FILE"
 }
 
