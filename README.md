@@ -75,7 +75,7 @@
 **1. Clone the repository**
 
 ```bash
-git clone git@github.com:rubayet-ashib/fetchIT.git
+git clone https://github.com/rubayet-ashib/fetchIT-linux.git
 cd fetchIT
 ```
 
