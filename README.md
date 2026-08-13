@@ -79,7 +79,7 @@ git clone https://github.com/rubayet-ashib/fetchIT-linux.git
 cd fetchIT
 ```
 
-**2. Make the scripts executable**
+**2. Make the script executable**
 
 ```bash
 chmod +x main.sh
